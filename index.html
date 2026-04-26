@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Phone - iPhones com Garantia e Estilo | Manaus</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F4E4BC;
+  --dark: #0A0A0A;
+  --dark-800: #1A1A1A;
+  --dark-700: #2A2A2A;
+}
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: #fff;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.animate-gradient {
+  background: linear-gradient(-45deg, #000000, #1a1a1a, #D4AF37, #1a1a1a);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+.light .glass-card {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);
+  color: #000;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+}
+
+.text-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(10, 10, 10, 0.8);
+}
+
+.light .nav-blur {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.color-swatch.active {
+  border-color: var(--gold);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+}
+
+.cart-drawer {
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+.badge {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .8; }
+}
+
+.carousel-item {
+  display: none;
+  animation: fadeIn 0.5s;
+}
+
+.carousel-item.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.modal {
+  display: none;
+  animation: modalFadeIn 0.3s;
+}
+
+.modal.show {
+  display: flex;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.product-img {
+  transition: all 0.5s ease;
+}
+
+.cart-count {
+  animation: bounce 0.5s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- Navbar -->
+<nav id="navbar" class="nav-blur fixed w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <div class="flex items-center gap-2">
+        <i class="fas fa-mobile-alt text-3xl text-gold"></i>
+        <span class="text-2xl font-bold">Tech<span class="text-gold">Phone</span></span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#inicio" class="hover:text-gold transition-colors">Início</a>
+        <a href="#produtos" class="hover:text-gold transition-colors">iPhones</a>
+        <a href="#acessorios" class="hover:text-gold transition-colors">Acessórios</a>
+        <a href="#diferenciais" class="hover:text-gold transition-colors">Vantagens</a>
+        <a href="#localizacao" class="hover:text-gold transition-colors">Loja</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button id="themeToggle" class="p-2 rounded-full hover:bg-white/10 transition-colors">
+          <i class="fas fa-moon text-xl"></i>
+        </button>
+        <button id="cartBtn" class="relative p-2 rounded-full hover:bg-white/10 transition-colors">
+          <i class="fas fa-shopping-bag text-xl"></i>
+          <span id="cartCount" class="cart-count absolute -top-1 -right-1 bg-gold text-black text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden p-2">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden glass border-t border-white/10">
+    <div class="px-4 py-4 space-y-3">
+      <a href="#inicio" class="block py-2 hover:text-gold">Início</a>
+      <a href="#produtos" class="block py-2 hover:text-gold">iPhones</a>
+      <a href="#acessorios" class="block py-2 hover:text-gold">Acessórios</a>
+      <a href="#diferenciais" class="block py-2 hover:text-gold">Vantagens</a>
+      <a href="#localizacao" class="block py-2 hover:text-gold">Loja</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="inicio" class="animate-gradient min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+  <div class="absolute inset-0 bg-black/40"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+    <div class="scroll-reveal">
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-6 leading-tight">
+        Tech Phone<br>
+        <span class="text-gold">iPhones com Garantia e Estilo</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+        A melhor experiência Apple em Manaus. Produtos originais, garantia de 1 ano e parcelamento em até 12x sem juros.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#produtos" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg w-full sm:w-auto">
+          Ver iPhones <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+        <a href="https://wa.me/5592999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20iPhones" target="_blank" class="glass px-8 py-4 rounded-full font-semibold text-lg w-full sm:w-auto hover:bg-white/10 transition-all">
+          <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+    
+    <div class="mt-20 scroll-reveal">
+      <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=1200&auto=format&fit=crop" alt="iPhone 16 Pro" class="mx-auto max-w-4xl w-full rounded-3xl shadow-2xl">
+    </div>
+  </div>
+</section>
+
+<!-- Produtos Section -->
+<section id="produtos" class="py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 scroll-reveal">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Nossos <span class="text-gold">iPhones</span></h2>
+      <p class="text-xl text-gray-400">Todos os modelos com garantia e nota fiscal</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-4 justify-center mb-12 scroll-reveal">
+      <button class="filter-btn glass px-6 py-2 rounded-full active" data-filter="todos">Todos</button>
+      <button class="filter-btn glass px-6 py-2 rounded-full" data-filter="pro">Linha Pro</button>
+      <button class="filter-btn glass px-6 py-2 rounded-full" data-filter="base">iPhone 15/16</button>
+      <button class="filter-btn glass px-6 py-2 rounded-full" data-filter="oferta">Ofertas</button>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Products will be inserted by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Acessórios Section -->
+<section id="acessorios" class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-dark-800/50 to-transparent">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 scroll-reveal">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Acessórios <span class="text-gold">Premium</span></h2>
+      <p class="text-xl text-gray-400">Complete sua experiência Apple</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="glass-card rounded-3xl p-6 scroll-reveal">
+        <img src="airpods.jpg" alt="AirPods Pro" class="w-full h-64 object-contain mb-4">
+        <h3 class="text-2xl font-bold mb-2">AirPods Pro 2</h3>
+        <p class="text-gray-400 mb-4">Cancelamento ativo de ruído</p>
+        <div class="flex justify-between items-center">
+          <span class="text-2xl font-bold text-gold">R$ 1.899</span>
+          <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="addToCart('AirPods Pro 2', 1899, 'https://images.unsplash.com/photo-1606841837239-c5a1a4a07b13?w=400&auto=format&fit=crop')">
+            <i class="fas fa-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 scroll-reveal" style="transition-delay: 0.1s">
+        <img src="capa.jpg" alt="Capa MagSafe" class="w-full h-64 object-contain mb-4">
+        <h3 class="text-2xl font-bold mb-2">Capa MagSafe</h3>
+        <p class="text-gray-400 mb-4">Silicone premium original</p>
+        <div class="flex justify-between items-center">
+          <span class="text-2xl font-bold text-gold">R$ 399</span>
+          <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="addToCart('Capa MagSafe', 399, 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&auto=format&fit=crop')">
+            <i class="fas fa-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 scroll-reveal" style="transition-delay: 0.2s">
+        <img src="carregador.jpg" class="w-full h-64 object-contain mb-4">
+        <h3 class="text-2xl font-bold mb-2">Carregador MagSafe</h3>
+        <p class="text-gray-400 mb-4">Carregamento wireless 15W</p>
+        <div class="flex justify-between items-center">
+          <span class="text-2xl font-bold text-gold">R$ 449</span>
+          <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="addToCart('Carregador MagSafe', 449, 'https://images.unsplash.com/photo-1585562101672-c7f7c54ca49e?w=400&auto=format&fit=crop')">
+            <i class="fas fa-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 scroll-reveal" style="transition-delay: 0.3s">
+        <img src="apple.jpg" alt="Apple Watch" class="w-full h-64 object-contain mb-4">
+        <h3 class="text-2xl font-bold mb-2">Apple Watch S9</h3>
+        <p class="text-gray-400 mb-4">GPS + Cellular 45mm</p>
+        <div class="flex justify-between items-center">
+          <span class="text-2xl font-bold text-gold">R$ 3.799</span>
+          <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="addToCart('Apple Watch S9', 3799, 'https://images.unsplash.com/photo-1558126319-c9feecbf57ee?w=400&auto=format&fit=crop')">
+            <i class="fas fa-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Diferenciais Section -->
+<section id="diferenciais" class="py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 scroll-reveal">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Por que escolher a <span class="text-gold">Tech Phone</span>?</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="glass rounded-3xl p-8 text-center scroll-reveal">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
+          <i class="fas fa-shield-alt text-3xl text-black"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Garantia de 1 Ano</h3>
+        <p class="text-gray-400">Todos os produtos com garantia nacional e suporte especializado</p>
+      </div>
+
+      <div class="glass rounded-3xl p-8 text-center scroll-reveal" style="transition-delay: 0.1s">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
+          <i class="fas fa-credit-card text-3xl text-black"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Parcelamento em 12x</h3>
+        <p class="text-gray-400">Parcele suas compras em até 12x sem juros no cartão</p>
+      </div>
+
+      <div class="glass rounded-3xl p-8 text-center scroll-reveal" style="transition-delay: 0.2s">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
+          <i class="fas fa-truck text-3xl text-black"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Frete Grátis Manaus</h3>
+        <p class="text-gray-400">Entrega expressa gratuita para toda Manaus em até 24h</p>
+      </div>
+
+      <div class="glass rounded-3xl p-8 text-center scroll-reveal" style="transition-delay: 0.3s">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center">
+          <i class="fas fa-tools text-3xl text-black"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Assistência Especializada</h3>
+        <p class="text-gray-400">Técnicos certificados Apple para manutenção e suporte</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Avaliações Section -->
+<section id="avaliacoes" class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-dark-800/50 to-transparent">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16 scroll-reveal">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">O que nossos <span class="text-gold">clientes</span> dizem</h2>
+    </div>
+
+    <div class="glass-card rounded-3xl p-8 md:p-12 scroll-reveal">
+      <div id="carousel">
+        <div class="carousel-item active">
+          <div class="flex items-center gap-4 mb-6">
+            <img src="https://i.pravatar.cc/100?img=5" alt="Cliente" class="w-16 h-16 rounded-full border-2 border-gold">
+            <div>
+              <h4 class="font-bold text-xl">Marina Silva</h4>
+              <div class="text-gold">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-lg text-gray-300 italic">"Comprei meu iPhone 16 Pro na Tech Phone e foi a melhor experiência! Atendimento impecável, entrega super rápida e produto 100% original. Recomendo demais!"</p>
+        </div>
+
+        <div class="carousel-item">
+          <div class="flex items-center gap-4 mb-6">
+            <img src="https://i.pravatar.cc/100?img=12" alt="Cliente" class="w-16 h-16 rounded-full border-2 border-gold">
+            <div>
+              <h4 class="font-bold text-xl">Roberto Costa</h4>
+              <div class="text-gold">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-lg text-gray-300 italic">"Melhor loja de iPhone de Manaus! Parcelamento facilitado e garantia de verdade. Já é minha terceira compra e sempre saio satisfeito."</p>
+        </div>
+
+        <div class="carousel-item">
+          <div class="flex items-center gap-4 mb-6">
+            <img src="https://i.pravatar.cc/100?img=9" alt="Cliente" class="w-16 h-16 rounded-full border-2 border-gold">
+            <div>
+              <h4 class="font-bold text-xl">Juliana Mendes</h4>
+              <div class="text-gold">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-lg text-gray-300 italic">"Atendimento diferenciado! Me ajudaram a escolher o melhor modelo pro meu uso e ainda ganhei brinde. Tech Phone é TOP!"</p>
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-3 mt-8">
+        <button class="carousel-dot w-3 h-3 rounded-full bg-gold" data-slide="0"></button>
+        <button class="carousel-dot w-3 h-3 rounded-full bg-white/30" data-slide="1"></button>
+        <button class="carousel-dot w-3 h-3 rounded-full bg-white/30" data-slide="2"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Localização Section -->
+<section id="localizacao" class="py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 scroll-reveal">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Visite nossa <span class="text-gold">Loja</span></h2>
+      <p class="text-xl text-gray-400">Estamos no coração de Manaus</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="glass-card rounded-3xl p-8 scroll-reveal">
+        <h3 class="text-3xl font-bold mb-6">Tech Phone Manaus</h3>
+        <div class="space-y-4 text-lg">
+          <div class="flex items-start gap-4">
+            <i class="fas fa-map-marker-alt text-gold text-2xl mt-1"></i>
+            <div>
+              <p class="font-semibold">Endereço</p>
+              <p class="text-gray-400">Av. Djalma Batista, 1719 - Chapada<br>Manaus - AM, 69050-010</p>
+            </div>
+          <div class="flex items-start gap-4">
+            <i class="fas fa-clock text-gold text-2xl mt-1"></i>
+            <div>
+              <p class="font-semibold">Horário de Funcionamento</p>
+              <p class="text-gray-400">Seg a Sex: 9h às 18h<br>Sábado: 9h às 13h</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <i class="fab fa-whatsapp text-gold text-2xl mt-1"></i>
+            <div>
+              <p class="font-semibold">WhatsApp</p>
+              <p class="text-gray-400">(92) 99999-9999</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/5592999999999?text=Ol%C3%A1!%20Gostaria%20de%20visitar%20a%20loja" target="_blank" class="btn-primary w-full mt-8 py-4 rounded-full font-semibold text-lg inline-block text-center">
+          <i class="fab fa-whatsapp mr-2"></i> Falar no WhatsApp
+        </a>
+      </div>
+
+      <div class="glass-card rounded-3xl overflow-hidden scroll-reveal" style="transition-delay: 0.1s">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.009!2d-60.0261!3d-3.1190!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x926c056679d6a5e9%3A0x2b0a6b0a0a0a!2sManaus%2C%20AM!5e0!3m2!1spt-BR!2sbr!4v1234567890" 
+          width="100%" 
+          height="100%" 
+          style="border:0; min-height: 450px;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="glass border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8 mt-24">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <i class="fas fa-mobile-alt text-2xl text-gold"></i>
+          <span class="text-xl font-bold">Tech<span class="text-gold">Phone</span></span>
+        </div>
+        <p class="text-gray-400">Sua loja Apple premium em Manaus com garantia e estilo.</p>
+      </div>
+
+      <div>
+        <h4 class="font-bold mb-4">Links Rápidos</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#produtos" class="hover:text-gold transition-colors">iPhones</a></li>
+          <li><a href="#acessorios" class="hover:text-gold transition-colors">Acessórios</a></li>
+          <li><a href="#diferenciais" class="hover:text-gold transition-colors">Vantagens</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold mb-4">Atendimento</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-gold transition-colors">Política de Privacidade</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Trocas e Devoluções</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Termos de Uso</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold mb-4">Redes Sociais</h4>
+        <div class="flex gap-4">
+          <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gold hover:text-black transition-all">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gold hover:text-black transition-all">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gold hover:text-black transition-all">
+            <i class="fab fa-facebook"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 text-center text-gray-400 text-sm">
+      <p>&copy; 2024 Tech Phone. Todos os direitos reservados.</p>
+      <p class="mt-2">CNPJ: 00.000.000/0001-00 | Manaus - AM</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/5592999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform z-40">
+  <i class="fab fa-whatsapp text-white text-3xl"></i>
+</a>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="cart-drawer fixed top-0 right-0 w-full sm:w-96 h-full bg-dark-800 z-50 shadow-2xl overflow-hidden flex flex-col">
+  <div class="p-6 border-b border-white/10">
+    <div class="flex justify-between items-center">
+      <h3 class="text-2xl font-bold">Seu Carrinho</h3>
+      <button id="closeCart" class="p-2 hover:bg-white/10 rounded-full">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+    <div id="emptyCart" class="text-center py-12 text-gray-400">
+      <i class="fas fa-shopping-bag text-6xl mb-4 opacity-30"></i>
+      <p>Seu carrinho está vazio</p>
+    </div>
+  </div>
+
+  <div id="cartFooter" class="border-t border-white/10 p-6 hidden">
+    <div class="flex justify-between mb-4 text-lg">
+      <span class="font-semibold">Total:</span>
+      <span id="cartTotal" class="text-gold font-bold text-2xl">R$ 0,00</span>
+    </div>
+    <button class="btn-primary w-full py-4 rounded-full font-semibold text-lg" onclick="checkout()">
+      Finalizar Compra <i class="fas fa-arrow-right ml-2"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Newsletter Modal -->
+<div id="newsletterModal" class="modal fixed inset-0 bg-black/80 items-center justify-center z-50 p-4">
+  <div class="glass-card rounded-3xl p-8 max-w-md w-full relative">
+    <button id="closeNewsletter" class="absolute top-4 right-4 p-2 hover:bg-white/10 rounded-full">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="text-center">
+      <i class="fas fa-gift text-6xl text-gold mb-4"></i>
+      <h3 class="text-3xl font-bold mb-4">Ganhe 5% OFF</h3>
+      <p class="text-gray-300 mb-6">Cadastre-se e receba um cupom de desconto na sua primeira compra!</p>
+      <input type="email" placeholder="Seu melhor e-mail" class="w-full px-6 py-4 rounded-full bg-white/10 border border-white/20 mb-4 focus:outline-none focus:border-gold">
+      <button class="btn-primary w-full py-4 rounded-full font-semibold" onclick="subscribeNewsletter()">
+        Quero meu desconto!
+      </button>
+      <p class="text-xs text-gray-400 mt-4">Não enviamos spam. Cancele quando quiser.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id: 1,
+    name: 'iPhone 16 Pro',
+    category: 'pro oferta',
+    price: 8999,
+    badge: 'Lançamento',
+    badgeColor: 'bg-red-500',
+    colors: [
+      { name: 'Titânio Natural', hex: '#D4C5AE', img: "iphone16.jpg" },
+      { name: 'Titânio Preto', hex: '#1C1C1E', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop' },
+      { name: 'Titânio Branco', hex: '#F5F5F0', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop' },
+      { name: 'Titânio Deserto', hex: '#CEBFA6', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop' }
+    ]
+  },
+  {
+    id: 2,
+    name: 'iPhone 16',
+    category: 'base oferta',
+    price: 6999,
+    badge: 'Lançamento',
+    badgeColor: 'bg-red-500',
+    colors: [
+      { name: 'Azul', hex: '#4A90E2', img: "iphone16fat.jpg" },
+      { name: 'Rosa', hex: '#FFB6C1', img: 'https://images.unsplash.com/photo-1727262966589-7eeeccb5a66f?w=600&auto=format&fit=crop' },
+      { name: 'Verde', hex: '#90EE90', img: 'https://images.unsplash.com/photo-1727262966589-7eeeccb5a66f?w=600&auto=format&fit=crop' },
+      { name: 'Preto', hex: '#1C1C1E', img: 'https://images.unsplash.com/photo-1727262966589-7eeeccb5a66f?w=600&auto=format&fit=crop' }
+    ]
+  },
+  {
+    id: 3,
+    name: 'iPhone 15 Pro',
+    category: 'pro',
+    price: 7499,
+    badge: 'Mais Vendido',
+    badgeColor: 'bg-gold white-black',
+    colors: [
+      { name: 'Titânio Natural', hex: '#D4C5AE', img: "iphone15.jpg" },
+      { name: 'Titânio Azul', hex: '#2C5F7C', img: 'https://images.unsplash.com/photo-1696446713586-81be6e698896?w=600&auto=format&fit=crop' },
+      { name: 'Titânio Branco', hex: '#F5F5F0', img: 'https://images.unsplash.com/photo-1696446713586-81be6e698896?w=600&auto=format&fit=crop' },
+      { name: 'Titânio Preto', hex: '#1C1C1E', img: 'https://images.unsplash.com/photo-1696446713586-81be6e698896?w=600&auto=format&fit=crop' }
+    ]
+  },
+  {
+    id: 4,
+    name: 'iPhone 15',
+    category: 'base oferta',
+    price: 5499,
+    badge: 'Oferta',
+    badgeColor: 'bg-green-500',
+    colors: [
+    { name: 'Azul', hex: '#B0D7FF', img: "iphone15fat.jpg" },
+      { name: 'Rosa', hex: '#FFD1DC', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop' },
+      { name: 'Amarelo', hex: '#FFFACD', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop' },
+      { name: 'Preto', hex: '#1C1C1E', img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop' }
+    ]
+  }
+];
+
+let cart = [];
+let currentFilter = 'todos';
+
+// Render Products
+function renderProducts(filter = 'todos') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'todos' ? products : products.filter(p => p.category.includes(filter));
+  
+  grid.innerHTML = filtered.map(product => `
+    <div class="glass-card rounded-3xl p-6 scroll-reveal" data-product-id="${product.id}">
+      <div class="relative mb-4">
+        ${product.badge ? `<span class="badge ${product.badgeColor} absolute top-0 right-0 px-4 py-1 rounded-full text-sm font-bold z-10">${product.badge}</span>` : ''}
+        <img src="${product.colors[0].img}" alt="${product.name}" class="product-img w-full h-80 object-contain" id="img-${product.id}">
+      </div>
+      
+      <h3 class="text-2xl font-bold mb-2">${product.name}</h3>
+      
+      <div class="flex gap-2 mb-4">
+        ${product.colors.map((color, idx) => `
+          <button 
+            class="color-swatch ${idx === 0 ? 'active' : ''}" 
+            style="background-color: ${color.hex}"
+            data-product="${product.id}"
+            data-color="${idx}"
+            title="${color.name}">
+          </button>
+        `).join('')}
+      </div>
+      
+      <div class="mb-4">
+        <p class="text-3xl font-bold text-gold">R$ ${product.price.toLocaleString('pt-BR')}</p>
+        <p class="text-sm text-gray-400">ou 12x de R$ ${(product.price / 12).toFixed(2).replace('.', ',')}</p>
+      </div>
+      
+      <button class="btn-primary w-full py-3 rounded-full font-semibold" onclick="addToCart('${product.name}', ${product.price}, '${product.colors[0].img}')">
+        Comprar agora
+      </button>
+    </div>
+  `).join('');
+  
+  // Add color selector listeners
+  document.querySelectorAll('.color-swatch').forEach(swatch => {
+    swatch.addEventListener('click', function() {
+      const productId = parseInt(this.dataset.product);
+      const colorIdx = parseInt(this.dataset.color);
+      const product = products.find(p => p.id === productId);
+      
+      // Update active state
+      document.querySelectorAll(`[data-product="${productId}"]`).forEach(s => s.classList.remove('active'));
+      this.classList.add('active');
+      
+      // Update image
+      document.getElementById(`img-${productId}`).src = product.colors[colorIdx].img;
+    });
+  });
+  
+  observeScroll();
+}
+
+// Cart Functions
+function addToCart(name, price, img) {
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, img, qty: 1 });
+  }
+  updateCart();
+  
+  // Show feedback
+  const btn = event.target.closest('button');
+  const original = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
+  setTimeout(() => { btn.innerHTML = original; }, 1500);
+}
+
+function updateCart() {
+  const cartItems = document.getElementById('cartItems');
+  const cartCount = document.getElementById('cartCount');
+  const cartTotal = document.getElementById('cartTotal');
+  const emptyCart = document.getElementById('emptyCart');
+  const cartFooter = document.getElementById('cartFooter');
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  
+  cartCount.textContent = count;
+  cartCount.classList.toggle('hidden', count === 0);
+  
+  if (cart.length === 0) {
+    emptyCart.classList.remove('hidden');
+    cartFooter.classList.add('hidden');
+  } else {
+    emptyCart.classList.add('hidden');
+    cartFooter.classList.remove('hidden');
+    
+    cartItems.innerHTML = cart.map((item, idx) => `
+      <div class="glass rounded-2xl p-4 mb-4 flex gap-4">
+        <img src="${item.img}" alt="${item.name}" class="w-20 h-20 object-contain rounded-lg">
+        <div class="flex-1">
+          <h4 class="font-bold mb-1">${item.name}</h4>
+          <p class="text-gold font-bold">R$ ${item.price.toLocaleString('pt-BR')}</p>
+          <div class="flex items-center gap-2 mt-2">
+            <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20">-</button>
+            <span class="w-8 text-center">${item.qty}</span>
+            <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20">+</button>
+          </div>
+        </div>
+        <button onclick="removeFromCart(${idx})" class="text-red-400 hover:text-red-300">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    `).join('');
+  }
+  
+  cartTotal.textContent = `R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+}
+
+function updateQty(idx, change) {
+  cart[idx].qty += change;
+  if (cart[idx].qty <= 0) {
+    cart.splice(idx, 1);
+  }
+  updateCart();
+}
+
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  updateCart();
+}
+
+function checkout() {
+  const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const items = cart.map(item => `${item.qty}x ${item.name}`).join(', ');
+  const message = `Olá! Gostaria de finalizar a compra:%0A%0A${items}%0A%0ATotal: R$ ${total.toLocaleString('pt-BR')}`;
+  window.open(`https://wa.me/5592999999999?text=${message}`, '_blank');
+}
+
+// Theme Toggle
+document.getElementById('themeToggle').addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  const icon = document.querySelector('#themeToggle i');
+  icon.classList.toggle('fa-moon');
+  icon.classList.toggle('fa-sun');
+});
+
+// Mobile Menu
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+// Cart Drawer
+document.getElementById('cartBtn').addEventListener('click', () => {
+  document.getElementById('cartDrawer').classList.add('open');
+});
+
+document.getElementById('closeCart').addEventListener('click', () => {
+  document.getElementById('cartDrawer').classList.remove('open');
+});
+
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'bg-gold', 'text-black'));
+    this.classList.add('active', 'bg-gold', 'text-black');
+    renderProducts(this.dataset.filter);
+  });
+});
+
+// Carousel
+let currentSlide = 0;
+const slides = document.querySelectorAll('.carousel-item');
+const dots = document.querySelectorAll('.carousel-dot');
+
+function showSlide(n) {
+  slides.forEach(s => s.classList.remove('active'));
+  dots.forEach(d => d.classList.remove('bg-gold'));
+  dots.forEach(d => d.classList.add('bg-white/30'));
+  
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('bg-gold');
+  dots[currentSlide].classList.remove('bg-white/30');
+}
+
+dots.forEach((dot, idx) => {
+  dot.addEventListener('click', () => showSlide(idx));
+});
+
+setInterval(() => showSlide(currentSlide + 1), 5000);
+
+// Scroll Reveal
+function observeScroll() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+}
+
+// Newsletter Modal
+setTimeout(() => {
+  if (!localStorage.getItem('newsletterShown')) {
+    document.getElementById('newsletterModal').classList.add('show');
+  }
+}, 10000);
+
+document.getElementById('closeNewsletter').addEventListener('click', () => {
+  document.getElementById('newsletterModal').classList.remove('show');
+  localStorage.setItem('newsletterShown', 'true');
+});
+
+function subscribeNewsletter() {
+  alert('Obrigado! Seu cupom TECHPHONE5 foi enviado para seu e-mail.');
+  document.getElementById('newsletterModal').classList.remove('show');
+  localStorage.setItem('newsletterShown', 'true');
+}
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    navbar.classList.add('shadow-2xl');
+  } else {
+    navbar.classList.remove('shadow-2xl');
+  }
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+  });
+});
+
+// Init
+renderProducts();
+observeScroll();
+
+// Close mobile menu on link click
+document.querySelectorAll('#mobileMenu a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('hidden');
+  });
+});
+</script>
+
+</body>
+</html>
